@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tiny apps</title>
+<meta name="claude:search" content="A single home page for four small apps: TinyMail, Tinyfin, Tinykey and TinyStream. Four full-height colour fields, each with its app's icon drawn large, what the app does, what it needs and where to get it.">
+<meta name="description" content="Four small apps for Mac, iPhone and Apple TV: TinyMail, Tinyfin, Tinykey and TinyStream.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17171a);--ink:light-dark(#17171a,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 16px/1.5 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;padding:20px 28px}
+h1{margin:0;font-size:32px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+header p{margin:0;flex:1 1 280px}
+header a{padding:10px 0}
+
+main{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:minmax(200px,1fr) repeat(4,auto)}
+section{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:0 28px 28px;background:var(--field);color:var(--on);overflow:hidden}
+.art{align-self:center;justify-self:center;display:block;width:min(100%,240px);height:auto;margin:20px 0}
+h2{margin:0 0 6px;font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.what{margin:0 0 18px;font-size:18px;line-height:1.4}
+ul{margin:0 0 18px;padding:0;list-style:none}
+li{padding:8px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.get{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.needs{margin:0;font-size:14px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.links a{padding:10px 0}
+.links .main{padding:10px 18px;border-radius:12px;background:var(--on);color:var(--field);font-weight:800;text-decoration:none}
+.brew{display:flex;align-items:center;gap:10px;max-width:100%;font-size:14px}
+code{overflow-wrap:anywhere;font:13px/1.4 ui-monospace,Menlo,monospace}
+button{flex:none;min-height:44px;padding:0 14px;border:1px solid;border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer}
+
+.mail{--field:#1f5c50;--on:#fff4e0}
+.fin{--field:#f7bd50;--on:#1b1f26}
+.key{--field:#8c1414;--on:#fff}
+.stream{--field:#1c1539;--on:#f4efff}
+
+@media(max-width:1099px){main{grid-template-columns:1fr 1fr;grid-template-rows:none}.art{width:min(80%,240px)}}
+@media(max-width:599px){main{grid-template-columns:1fr}header,section{padding-inline:20px}.art{width:200px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tiny apps</h1>
+  <p>Four small apps for Mac, iPhone and Apple TV. Each does one job.</p>
+  <a href="https://github.com/frzzyone">GitHub</a>
+</header>
+<main>
+  <section class="mail">
+    <svg class="art" viewBox="0 0 1024 1024" aria-hidden="true"><g stroke-width="32" stroke-linejoin="round">
+      <path fill="#e9573f" d="M745 330 385 578 404 800Q408 814 419 815 428 815 433 807L560 640Z"/>
+      <path fill="#fff4e0" stroke="#fff4e0" d="M856 225 167 441 401 578Z"/>
+      <path fill="#f3dfbd" stroke="#f3dfbd" d="M856 225 497 643 725 770Z"/></g></svg>
+    <h2>TinyMail</h2>
+    <p class="what">Mail for iPhone, iPad and the Mac menu bar, if your server speaks <a href="https://jmap.io">JMAP</a>.</p>
+    <ul>
+      <li>Every account of your login in one inbox, with search across all of it</li>
+      <li>Opens to your inbox as you left it, then catches up</li>
+      <li>On the Mac, your newest mail in the menu bar. A click opens it in your server’s web app</li>
+      <li>Notifications with sender and subject, through a push relay you run yourself</li>
+    </ul>
+    <div class="get">
+      <div class="links"><a href="https://github.com/frzzyone/tinymail">Source (MIT)</a></div>
+      <p class="needs">No download yet: you build it with Xcode, and the iPhone app needs a paid Apple Developer account.</p>
+      <p class="needs">iOS 18 or macOS 15, or later. Gmail, Outlook.com and iCloud logins don’t work.</p>
+    </div>
+  </section>
+
+  <section class="fin">
+    <svg class="art" viewBox="80 80 864 864" aria-hidden="true"><path fill="#1b1f26" d="M466.4 236.1L873.0 477.2C899.5 492.9 899.5 531.1 873.0 546.8L466.4 787.9C439.4 803.9 405.3 784.4 405.3 753.0L405.3 676.9L491.3 676.9C502.5 676.9 511.6 667.8 511.6 656.6C511.6 645.4 502.5 636.4 491.3 636.4L405.3 636.4L405.3 580.5L556.4 580.5C567.5 580.5 576.6 571.4 576.6 560.2C576.6 549.0 567.5 540.0 556.4 540.0L405.3 540.0L405.3 484.0L588.9 484.0C600.1 484.0 609.1 475.0 609.1 463.8C609.1 452.6 600.1 443.5 588.9 443.5L405.3 443.5L405.3 387.6L510.8 387.6C522.0 387.6 531.1 378.6 531.1 367.4C531.1 356.2 522.0 347.1 510.8 347.1L405.3 347.1L405.3 271.0C405.3 239.6 439.4 220.1 466.4 236.1ZM378.0 704.8C378.0 720.3 365.5 732.8 350.1 732.8L305.9 732.8C290.5 732.8 278.0 720.3 278.0 704.8C278.0 689.4 290.5 676.9 305.9 676.9L350.1 676.9C365.5 676.9 378.0 689.4 378.0 704.8ZM205.1 608.4C205.1 623.9 192.6 636.4 177.1 636.4L158.7 636.4C143.3 636.4 130.8 623.9 130.8 608.4C130.8 593.0 143.3 580.5 158.7 580.5L177.1 580.5C192.6 580.5 205.1 593.0 205.1 608.4ZM378.0 608.4C378.0 623.9 365.5 636.4 350.1 636.4L272.8 636.4C257.4 636.4 244.8 623.9 244.8 608.4C244.8 593.0 257.4 580.5 272.8 580.5L350.1 580.5C365.5 580.5 378.0 593.0 378.0 608.4ZM378.0 512.0C378.0 527.4 365.5 540.0 350.1 540.0L243.4 540.0C227.9 540.0 215.4 527.4 215.4 512.0C215.4 496.6 227.9 484.0 243.4 484.0L350.1 484.0C365.5 484.0 378.0 496.6 378.0 512.0ZM238.2 415.6C238.2 431.0 225.7 443.5 210.2 443.5L184.5 443.5C169.0 443.5 156.5 431.0 156.5 415.6C156.5 400.1 169.0 387.6 184.5 387.6L210.2 387.6C225.7 387.6 238.2 400.1 238.2 415.6ZM378.0 415.6C378.0 431.0 365.5 443.5 350.1 443.5L298.6 443.5C283.1 443.5 270.6 431.0 270.6 415.6C270.6 400.1 283.1 387.6 298.6 387.6L350.1 387.6C365.5 387.6 378.0 400.1 378.0 415.6ZM378.0 319.2C378.0 334.6 365.5 347.1 350.1 347.1L311.4 347.1C296.0 347.1 283.5 334.6 283.5 319.2C283.5 303.7 296.0 291.2 311.4 291.2L350.1 291.2C365.5 291.2 378.0 303.7 378.0 319.2Z"/></svg>
+    <h2>Tinyfin</h2>
+    <p class="what">Plays the films and shows on your own Jellyfin server.</p>
+    <ul>
+      <li>Most files play as they are, with no converting</li>
+      <li>Change quality mid-film and the picture keeps going</li>
+      <li>HDR10, HLG and Dolby Vision, and Dolby Atmos from Dolby Digital Plus tracks</li>
+      <li>Download to your iPhone and watch offline</li>
+      <li>Free, with no tracking. Not an official Jellyfin product</li>
+    </ul>
+    <div class="get">
+      <div class="links">
+        <a class="main" href="https://github.com/frzzyone/tinyfin/releases/latest">Download for Mac</a>
+        <a href="https://apps.apple.com/app/id6822798528">Tinyfin Player on the App Store</a>
+        <a href="https://github.com/frzzyone/tinyfin">Source (MIT)</a>
+      </div>
+      <p class="needs">macOS 14, iPhone with iOS 17, or Apple TV 4K with tvOS 17, or later. Jellyfin 10.9 or later.</p>
+    </div>
+  </section>
+
+  <section class="key">
+    <img class="art" src="key.png" width="512" height="512" alt="">
+    <h2>Tinykey</h2>
+    <p class="what">Types Vietnamese on a Mac. Press <b>tieengs</b>, get <b lang="vi">tiếng</b>.</p>
+    <ul>
+      <li>Telex, VNI and Simple Telex, with no underline while you type</li>
+      <li>Remembers Vietnamese or English for each app, and can switch with just 🌐</li>
+      <li>Shorthand that follows your capitals: ko, Ko and KO become <span lang="vi">không, Không and KHÔNG</span></li>
+      <li>Continues <a href="https://github.com/tuyenvm/OpenKey">OpenKey</a> by <span lang="vi">Mai Vũ Tuyên</span>, and brings over your OpenKey settings</li>
+    </ul>
+    <div class="get">
+      <div class="links">
+        <a class="main" href="https://github.com/frzzyone/tinykey/releases/latest">Download for Mac</a>
+        <a href="https://github.com/frzzyone/tinykey">Source (GPL-3.0)</a>
+      </div>
+      <div class="brew"><code id="brew">brew install --cask frzzyone/tap/tinykey</code><button id="copy" aria-live="polite">Copy</button></div>
+      <p class="needs">macOS 13 or later, and the Accessibility permission. Turn off other Vietnamese input apps first.</p>
+    </div>
+  </section>
+
+  <section class="stream">
+    <svg class="art" viewBox="180 180 664 664" aria-hidden="true">
+      <g fill="#7c5cff"><circle cx="314" cy="256" r="70"/><circle cx="314" cy="427" r="70"/><circle cx="314" cy="597" r="70"/><circle cx="314" cy="768" r="70"/></g>
+      <g fill="#d45cb1"><circle cx="462" cy="341" r="70"/><circle cx="462" cy="512" r="70"/><circle cx="462" cy="683" r="70"/></g>
+      <g fill="#ff7d78"><circle cx="610" cy="427" r="70"/><circle cx="610" cy="597" r="70"/></g>
+      <circle fill="#ffbe54" cx="758" cy="512" r="70"/></svg>
+    <h2>TinyStream</h2>
+    <p class="what">Plays the Ace Stream links you already have, with nothing else to install.</p>
+    <ul>
+      <li>Click or paste an acestream:// link, or a magnet link to an Ace Stream broadcast</li>
+      <li>Smooths out interlaced TV pictures</li>
+      <li>Keeps your recent streams, and you can rename them</li>
+      <li>Uploading is off unless you turn it on. Other viewers can see your IP address either way</li>
+      <li>No channels or search included. Not affiliated with Ace Stream</li>
+    </ul>
+    <div class="get">
+      <div class="links"><a href="https://github.com/frzzyone/tinystream">Source (AGPL-3.0)</a></div>
+      <p class="needs">No download yet: you build it with Xcode and Rust. The engine is <a href="https://github.com/outpace-stream/outpace-engine">Outpace</a>, with changes.</p>
+      <p class="needs">Apple silicon Mac with macOS 15, or iPhone or iPad with iOS 18, or later. H.264 video only.</p>
+    </div>
+  </section>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(document.getElementById('brew').textContent); b.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren(document.getElementById('brew')); b.textContent = 'Press ⌘C'; }
+  setTimeout(() => b.textContent = 'Copy', 2000);
+});
+</script>
+</body>
+</html>
