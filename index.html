@@ -62,15 +62,16 @@ button{flex:none;min-height:44px;padding:0 14px;border:1px solid;border-radius:1
       <li>Every account of your login in one inbox, with search across all of it</li>
       <li>Opens to your inbox as you left it, then catches up</li>
       <li>On the Mac, your newest mail in the menu bar. A click opens it in your server’s web app</li>
-      <li>Notifications with sender and subject, through a push relay you run yourself</li>
+      <li>On iPhone, notifications with sender and subject, through a push relay you run yourself</li>
     </ul>
     <div class="get">
       <div class="links">
-        <a class="main" href="https://github.com/frzzyone/tinymail#build">Build it yourself</a>
+        <a class="main" href="https://github.com/frzzyone/tinymail/releases/latest">Download for Mac</a>
         <a href="https://github.com/frzzyone/tinymail">Source (MIT)</a>
       </div>
-      <p class="needs">No download yet. Building takes Xcode, and the iPhone app needs a paid Apple Developer account.</p>
-      <p class="needs">iOS 18 or macOS 15, or later. Gmail, Outlook.com and iCloud logins don’t work.</p>
+      <div class="brew"><code>brew install --cask frzzyone/tap/tinymail</code><button aria-live="polite">Copy</button></div>
+      <p class="needs">macOS 15 or later. Gmail, Outlook.com and iCloud logins don’t work.</p>
+      <p class="needs">On iPhone and iPad with iOS 18 or later, <a href="https://github.com/frzzyone/tinymail#build">build it yourself</a>. It takes Xcode and a paid Apple Developer account.</p>
     </div>
   </section>
 
@@ -91,6 +92,7 @@ button{flex:none;min-height:44px;padding:0 14px;border:1px solid;border-radius:1
         <a href="https://apps.apple.com/app/id6822798528">Tinyfin Player on the App Store</a>
         <a href="https://github.com/frzzyone/tinyfin">Source (MIT)</a>
       </div>
+      <div class="brew"><code>brew install --cask frzzyone/tap/tinyfin</code><button aria-live="polite">Copy</button></div>
       <p class="needs">macOS 14, iPhone with iOS 17, or Apple TV 4K with tvOS 17, or later. Jellyfin 10.9 or later.</p>
     </div>
   </section>
@@ -110,7 +112,7 @@ button{flex:none;min-height:44px;padding:0 14px;border:1px solid;border-radius:1
         <a class="main" href="https://github.com/frzzyone/tinykey/releases/latest">Download for Mac</a>
         <a href="https://github.com/frzzyone/tinykey">Source (GPL-3.0)</a>
       </div>
-      <div class="brew"><code id="brew">brew install --cask frzzyone/tap/tinykey</code><button id="copy" aria-live="polite">Copy</button></div>
+      <div class="brew"><code>brew install --cask frzzyone/tap/tinykey</code><button aria-live="polite">Copy</button></div>
       <p class="needs">macOS 13 or later, and the Accessibility permission. Turn off other Vietnamese input apps first.</p>
     </div>
   </section>
@@ -132,19 +134,20 @@ button{flex:none;min-height:44px;padding:0 14px;border:1px solid;border-radius:1
     </ul>
     <div class="get">
       <div class="links">
-        <a class="main" href="https://github.com/frzzyone/tinystream#build-it">Build it yourself</a>
+        <a class="main" href="https://github.com/frzzyone/tinystream/releases/latest">Download for Mac</a>
         <a href="https://github.com/frzzyone/tinystream">Source (AGPL-3.0)</a>
       </div>
-      <p class="needs">No download yet. Building takes Xcode and Rust. The engine is <a href="https://github.com/outpace-stream/outpace-engine">Outpace</a>, with changes.</p>
-      <p class="needs">Apple silicon Mac with macOS 15, or iPhone or iPad with iOS 18, or later. H.264 video only.</p>
+      <div class="brew"><code>brew install --cask frzzyone/tap/tinystream</code><button aria-live="polite">Copy</button></div>
+      <p class="needs">Apple silicon Mac with macOS 15 or later. H.264 video only. The engine is <a href="https://github.com/outpace-stream/outpace-engine">Outpace</a>, with changes.</p>
+      <p class="needs">On iPhone and iPad with iOS 18 or later, <a href="https://github.com/frzzyone/tinystream#build-it">build it yourself</a> with Xcode and Rust.</p>
     </div>
   </section>
 </main>
 <script>
-document.getElementById('copy').addEventListener('click', async e => {
-  const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(document.getElementById('brew').textContent); b.textContent = 'Copied'; }
-  catch { getSelection().selectAllChildren(document.getElementById('brew')); b.textContent = 'Press ⌘C'; }
+for (const b of document.querySelectorAll('.brew button')) b.addEventListener('click', async () => {
+  const code = b.previousElementSibling;
+  try { await navigator.clipboard.writeText(code.textContent); b.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren(code); b.textContent = 'Press ⌘C'; }
   setTimeout(() => b.textContent = 'Copy', 2000);
 });
 </script>
